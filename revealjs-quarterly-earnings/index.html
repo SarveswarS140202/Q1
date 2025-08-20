@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+    <title>Quarterly Earnings — Interactive Report</title>
+
+    <!-- RevealJS core & theme via CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/reveal.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/theme/white.css" id="theme">
+    <!-- Code Highlighting theme -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/plugin/highlight/monokai.css">
+
+    <!-- Custom overrides -->
+    <link rel="stylesheet" href="css/custom.css">
+  </head>
+  <body>
+    <div class="reveal">
+      <div class="slides">
+
+        <!-- Title Slide -->
+        <section data-transition="slide">
+          <h1>Quarterly Earnings Report</h1>
+          <p class="fragment">Interactive Technical Presentation (RevealJS)</p>
+          <p class="fragment">Prepared by: Technical Consultant</p>
+          <p class="fragment"><strong>Contact:</strong> 24f2009044@ds.study.iitm.ac.in</p>
+          <aside class="notes">
+            Welcome the audience. Mention that this presentation is built with RevealJS and includes live code, math, and markdown.
+            Remind yourself to open the overview (press O) before starting to show the agenda.
+          </aside>
+        </section>
+
+        <!-- Markdown Slide (required) -->
+        <section data-markdown data-separator="---" data-separator-vertical="^^" data-charset="utf-8">
+          <textarea data-template>
+## Agenda (Markdown)
+
+- Business highlights _(fragments will appear on next slide)_
+- Revenue and margin trends
+- Forecast with sensitivity
+- Q&A
+
+---
+
+## KPI Snapshot (Markdown)
+
+- **Revenue YoY:** +12.5%
+- **Gross Margin:** 38.2%
+- **Operating Margin:** 14.7%
+- **EPS (GAAP):** 2.34
+
+          </textarea>
+          <aside class="notes">
+            Call out that this slide is authored in pure Markdown.
+          </aside>
+        </section>
+
+        <!-- Fragments / Animation (required) -->
+        <section>
+          <h2>Business Highlights</h2>
+          <ul>
+            <li class="fragment">Record subscription growth (+18% QoQ)</li>
+            <li class="fragment">Churn improved to 2.1%</li>
+            <li class="fragment fade-up">Enterprise pipeline up 24%</li>
+            <li class="fragment fade-in-then-out">Launched two premium SKUs</li>
+          </ul>
+          <aside class="notes">
+            Step through each point with fragments. Pause after the pipeline item to discuss regional contributions.
+          </aside>
+        </section>
+
+        <!-- Code sample with syntax highlighting (required) -->
+        <section>
+          <h2>Code Sample: Margin Bridge (Python)</h2>
+          <pre><code class="language-python" data-line-numbers="1-3|5-9|11-14">
+import pandas as pd
+
+df = pd.DataFrame({
+    "quarter": ["Q1","Q2","Q3","Q4"],
+    "revenue": [120, 135, 150, 160],
+    "cogs":     [74,   80,  88,  93]
+})
+
+df["gross_margin_%"] = (1 - df["cogs"] / df["revenue"]) * 100
+print(df[["quarter","gross_margin_%"]])
+
+# Expected: steady improvement through Q4
+          </code></pre>
+          <aside class="notes">
+            Explain how we compute gross margin from revenue and COGS; call out QoQ improvements.
+          </aside>
+        </section>
+
+        <!-- Math (required): Financial formulas -->
+        <section>
+          <h2>Financial Formulas</h2>
+          <p>CAPM (Cost of Equity):</p>
+          <p>\[ r_e = r_f + \beta ( r_m - r_f ) \]</p>
+          <p>Net Present Value (discrete):</p>
+          <p>\[ \mathrm{NPV} = \sum_{t=1}^{T} \frac{CF_t}{(1 + r)^t} - C_0 \]</p>
+          <aside class="notes">
+            Use CAPM for discount rate input; show how NPV reacts to scenario deltas of r.
+          </aside>
+        </section>
+
+        <!-- Live demo via iframe (optional, lazy-loaded) -->
+        <section>
+          <h2>Product Demo (Live)</h2>
+          <iframe data-src="https://example.com" data-preload style="width:100%;height:60vh;border:none;"></iframe>
+          <aside class="notes">
+            Replace example.com with your internal demo URL when presenting to stakeholders.
+          </aside>
+        </section>
+
+        <!-- Data-triggered animation example -->
+        <section id="chart-slide">
+          <h2>Revenue Trend (Interactive)</h2>
+          <div id="chart" class="chart"></div>
+          <aside class="notes">
+            The chart initializes when this slide becomes active. Keep commentary brief.
+          </aside>
+        </section>
+
+        <!-- Closing / Contact -->
+        <section>
+          <h2>Thank You</h2>
+          <p>Questions?</p>
+          <p>Contact: <a href="mailto:24f2009044@ds.study.iitm.ac.in">24f2009044@ds.study.iitm.ac.in</a></p>
+          <p class="fragment">Open speaker notes with <kbd>S</kbd></p>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- Reveal core -->
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/reveal.js"></script>
+    <!-- Plugins -->
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/plugin/markdown/markdown.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/plugin/notes/notes.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/plugin/highlight/highlight.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/plugin/math/math.js"></script>
+
+    <!-- Optional: Observable Plot for simple charts (ESM) -->
+    <script type="module">
+      import * as Plot from "https://cdn.jsdelivr.net/npm/@observablehq/plot@0.6/+esm";
+
+      const data = [
+        { q: "Q1", revenue: 120 },
+        { q: "Q2", revenue: 135 },
+        { q: "Q3", revenue: 150 },
+        { q: "Q4", revenue: 160 }
+      ];
+
+      function renderChart() {
+        const el = document.getElementById("chart");
+        if (!el || el.dataset.rendered) return;
+        const plot = Plot.plot({
+          x: { label: "Quarter" },
+          y: { label: "Revenue (₹M)" },
+          marks: [
+            Plot.ruleY([0]),
+            Plot.line(data, { x: "q", y: "revenue" }),
+            Plot.dot(data, { x: "q", y: "revenue" })
+          ]
+        });
+        el.appendChild(plot);
+        el.dataset.rendered = "1";
+      }
+
+      // Hook into Reveal slide change
+      window.addEventListener("load", () => {
+        Reveal.addEventListener("slidechanged", (event) => {
+          if (event.currentSlide && event.currentSlide.id === "chart-slide") {
+            renderChart();
+          }
+        });
+      });
+    </script>
+
+    <script>
+      // Initialize deck
+      Reveal.initialize({
+        width: 1280,
+        height: 720,
+        margin: 0.04,
+        controls: true,
+        progress: true,
+        history: true,
+        transition: "slide",
+        plugins: [ RevealMarkdown, RevealHighlight, RevealMath, RevealNotes ],
+        math: {
+          mathjax: "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js",
+          config: "TeX-AMS_HTML"
+        },
+        // Preload iframes and lazy assets
+        preloadIframes: true
+      });
+    </script>
+  </body>
+</html>

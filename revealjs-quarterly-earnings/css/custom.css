@@ -1,0 +1,11 @@
+/* Custom tweaks */
+.reveal h1, .reveal h2 {
+  letter-spacing: 0.2px;
+}
+
+.chart {
+  width: 100%;
+  max-width: 1000px;
+  height: calc(100vh - 280px);
+  margin: 20px auto;
+}
